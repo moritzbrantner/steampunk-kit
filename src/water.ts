@@ -15,12 +15,14 @@ const shader = {
       vec2 p = at.xz;
       // Each wave bends the next a little, so that no line stays straight.
       p += .35 * vec2(sin(p.y * .7 + time * .3), sin(p.x * .5 - time * .23));
-      vec2 slope = .010 * wave(p, vec2(.8, .6), 1.9, 1.1) + .008 * wave(p, vec2(-.5, .87), 3.1, 1.5) + .0045 * wave(p, vec2(.97, -.24), 6.7, 2.3) + .0028 * wave(p, vec2(-.2, -.98), 13., 3.4) + .0013 * wave(p, vec2(.6, -.8), 29., 5.1);
+      // Small waves are finer than a pixel further away. They fade out there, before they turn into dots.
+      float far = length(cameraPosition - at), fine = 1. / (1. + far * far * .012), finer = 1. / (1. + far * far * .05);
+      vec2 slope = .0085 * wave(p, vec2(.8, .6), 1.3, .9) + .0062 * wave(p, vec2(-.5, .87), 2.3, 1.2) + .0036 * fine * wave(p + .2 * sin(p.yx * 1.3), vec2(.97, -.24), 5.1, 1.9) + .0022 * fine * wave(p + .16 * sin(p.yx * 2.1), vec2(-.35, -.94), 9.3, 2.7) + .0009 * finer * wave(p + .1 * sin(p.yx * 3.7), vec2(.6, -.8), 21., 4.1);
       vec3 normal = normalize(vec3(-slope.x, 1., -slope.y)), eye = normalize(cameraPosition - at);
-      vec2 uv = mirror.xy / mirror.w + slope * vec2(1.1, 2.2);
+      vec2 uv = mirror.xy / mirror.w + slope * vec2(.9, 2.4);
       vec3 seen = texture2D(tDiffuse, uv).rgb * .5 + .25 * texture2D(tDiffuse, uv + slope * 1.6 + .0015).rgb + .25 * texture2D(tDiffuse, uv - slope * 1.6 - .0015).rgb;
       float edge = pow(1. - max(dot(normal, eye), 0.), 4.);
-      gl_FragColor = vec4(mix(deep, seen * color, clamp(.16 + .84 * edge, 0., 1.)), 1.);
+      gl_FragColor = vec4(mix(deep, seen * color, clamp(.42 + .58 * edge, 0., 1.)), 1.);
     }`,
 };
 export function canal(width: number, depth: number, { resolution = 1024 } = {}) {

@@ -28,8 +28,7 @@ async function quay(stage: Stage, shop: Shop) {
     return scene;
   };
   // Ground: paved quay with a coping, a wall down to the water, and the far bank.
-  const bay = 4.75;
-  still.add(shop.box(46, 0.3, 9, "stone", [0, -0.15, 0.6]), shop.box(46, 1.6, 0.5, "stone", [0, -0.82, 5.15]), shop.box(46, 0.16, 0.8, "stone", [0, 0.02, 5.1]));
+  still.add(shop.box(56, 0.3, 26, "stone", [0, -0.15, -7.9]), shop.box(56, 1.6, 0.5, "stone", [0, -0.82, 5.15]), shop.box(56, 0.16, 0.8, "stone", [0, 0.02, 5.1]));
 
   const row: [string, number][] = [["townhouse", -11.9], ["emporium", -7.1], ["townhouse", 9.6], ["beacon", 14.4]];
   await Promise.all(row.map(([key, x]) => put(key, x, 0, -4.4)));
@@ -49,8 +48,18 @@ async function quay(stage: Stage, shop: Shop) {
   for (const x of [-2.2, 6.9]) still.add(shop.box(0.6, high, 0.7, "brick", [x, high / 2, back + 0.25]), shop.box(0.75, 0.3, 0.85, "stone", [x, 0.15, back + 0.25]));
   for (const x of [-2.2, 6.9]) still.add(shop.box(0.34, high - 0.6, 0.34, "iron", [x, (high - 0.6) / 2, back + 3.4]), shop.box(0.5, 0.2, 0.5, "iron", [x, 0.1, back + 3.4]), shop.box(0.5, 0.16, 0.5, "brass", [x, high - 0.75, back + 3.4]));
   still.add(shop.box(hall + 0.4, 0.34, 0.26, "paint", [2.35, high - 0.48, back + 3.4]), shop.rivets(Array.from({ length: 40 }, (_, i) => V(2.35 + (i / 39 - 0.5) * hall, high - 0.48, back + 3.535)), 0.03, "brass"));
-  // A glazed lean-to roof carries the light of the lamps inside.
-  for (let i = 0; i <= 12; i++) still.add(shop.rod(V(-2.2 + i * 0.7583, high - 0.3, back + 3.45), V(-2.2 + i * 0.7583, high + 0.55, back + 0.1), 0.035, "iron", 8));
+  // Side walls with a stepped top, and a glazed lean-to roof between them.
+  const deep = 3.5, rise = 1.15;
+  for (const x of [-2.4, 7.1]) still.add(shop.box(0.42, high - 0.6, deep, "brick", [x, (high - 0.6) / 2, back + deep / 2]), shop.box(0.42, 0.62, deep * 0.66, "brick", [x, high - 0.3, back + deep * 0.33]), shop.box(0.42, 0.6, deep * 0.33, "brick", [x, high + 0.3, back + deep * 0.165]), shop.box(0.56, 0.12, deep * 0.36, "stone", [x, high + 0.65, back + deep * 0.17]), shop.box(0.56, 0.12, deep * 0.32, "stone", [x, high + 0.06, back + deep * 0.5]), shop.box(0.56, 0.12, deep * 0.36, "stone", [x, high - 0.56, back + deep * 0.84]));
+  const front = V(0, high - 0.32, back + 3.5), top = V(0, high - 0.32 + rise, back + 0.1), slope = Math.atan2(rise, front.z - top.z);
+  for (let i = 0; i <= 12; i++) still.add(shop.rod(V(-2.2 + i * 0.7583, front.y, front.z), V(-2.2 + i * 0.7583, top.y, top.z), 0.032, "iron", 8));
+  for (const share of [0, 0.34, 0.67, 1]) still.add(shop.rod(V(-2.3, front.y + rise * share, front.z + (top.z - front.z) * share), V(7, front.y + rise * share, front.z + (top.z - front.z) * share), 0.028, "iron", 8));
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(9.1, front.distanceTo(top)), new THREE.MeshPhysicalMaterial({ name: "roof glass", color: "#9fb7ae", roughness: 0.12, metalness: 0, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false }));
+  pane.position.copy(front).lerp(top, 0.5).setX(2.35);
+  pane.rotation.x = -Math.PI / 2 + slope;
+  root.add(pane);
+  // The town behind.
+  await Promise.all(([["works", 2.6, -13.5], ["clocktower", -4.3, -12], ["townhouse", -14, -15], ["beacon", 11.5, -14.5], ["emporium", -9.2, -16], ["townhouse", 17.5, -13], ["stack", 7.6, -11.5]] as const).map(([key, x, z]) => put(key, x, -0.02, z)));
 
   const wall = growWall({ seed: 7, width: 4.2, height: 2.4, wheels: 22 }), gears = buildWall(shop, wall);
   gears.object.position.set(4.3, 2.05, back + 0.42);
@@ -80,12 +89,12 @@ async function quay(stage: Stage, shop: Shop) {
   root.add(track);
   settle(still);
 
-  const water = canal(60, 26);
-  water.object.position.set(0, -0.95, 18);
+  const water = canal(80, 40);
+  water.object.position.set(0, -0.95, 25);
   root.add(water.object);
   // The lamps throw real light. Four are enough to read as a lit quay.
   for (const at of [...lamps, V(2.2, 3.9, -2.6)]) {
-    const light = new THREE.PointLight(shop.style.lamp.color, 26, 13, 1.8);
+    const light = new THREE.PointLight(shop.style.lamp.color, shop.style.lamp.light, 13, 1.8);
     light.position.copy(at);
     light.userData.guide = true;
     root.add(light);
@@ -113,7 +122,7 @@ async function quay(stage: Stage, shop: Shop) {
 
 export const quayScene: ShowScene = {
   id: "quay", title: "The quay at dusk", text: "Everything runs: the engine and its governor, the wheels in the hall, the clock and the walking engine. Change the style, and the whole quay is made of something else.",
-  mood: "dusk", ground: "none", duration: 90, start: 6, bloom: 0.22, camera: { position: [-3.4, 3.1, 14.6], target: [-0.6, 2.7, -2], fov: 42 },
+  mood: "dusk", ground: "none", duration: 90, start: 8, bloom: 0.22, camera: { position: [-3.6, 3.4, 20.5], target: [-1.7, 2.7, -2], fov: 40 },
   controls: [styleChoice],
   async build(stage, v) { return await quay(stage, await shopOf(stage, String(v.style))); },
 };

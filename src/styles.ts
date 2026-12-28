@@ -16,19 +16,20 @@ export type Finish = {
   /** Role to finish, as named in the `finishes` piece. */
   use: Record<Role, string>;
   cut: Cut;
-  lamp: { color: string; strength: number };
+  /** `strength` is how bright a lamp looks, `light` how much it throws on what stands near it. */
+  lamp: { color: string; strength: number; light: number };
   steam: string;
   ground: string;
 };
 
 export const styles: Finish[] = [
-  { id: "brasswater", title: "Brasswater", about: "Oiled brass, copper and teal paint in daily use on a canal.", cut: "arms", lamp: { color: "#ffb757", strength: 5 }, steam: "#f3efe6", ground: "#d8d2c8",
+  { id: "brasswater", title: "Brasswater", about: "Oiled brass, copper and teal paint in daily use on a canal.", cut: "arms", lamp: { color: "#ffb757", strength: 5, light: 24 }, steam: "#f3efe6", ground: "#d8d2c8",
     use: { brass: "Brass aged", copper: "Copper", iron: "Gunmetal", steel: "Steel", paint: "Teal", trim: "Wine", wood: "Walnut", stone: "Ashlar", brick: "Brick", plaster: "Plaster", slate: "Slate", ivory: "Ivory", leather: "Leather", glass: "Glass", lamp: "Lamp", window: "Amber" } },
-  { id: "foundry", title: "Foundry", about: "Cast iron, soot and red lead. Heavy drilled wheels and embers in the lamps.", cut: "drilled", lamp: { color: "#ff6a24", strength: 7 }, steam: "#b9b2aa", ground: "#7d756e",
+  { id: "foundry", title: "Foundry", about: "Cast iron, soot and red lead. Heavy drilled wheels and embers in the lamps.", cut: "drilled", lamp: { color: "#ff6a24", strength: 7, light: 20 }, steam: "#b9b2aa", ground: "#7d756e",
     use: { brass: "Steel worn", copper: "Iron rusting", iron: "Cast iron", steel: "Gunmetal", paint: "Red lead", trim: "Oxide", wood: "Oak black", stone: "Ashlar sooted", brick: "Brick sooted", plaster: "Concrete dark", slate: "Slate", ivory: "Plaster", leather: "Leather", glass: "Glass", lamp: "Lamp", window: "Amber" } },
-  { id: "drowned", title: "Drowned", about: "Left in the rain for a century. Green copper, bare rust and a cold lamp.", cut: "fine", lamp: { color: "#7fe0c4", strength: 4 }, steam: "#dfeae6", ground: "#8b9a88",
+  { id: "drowned", title: "Drowned", about: "Left in the rain for a century. Green copper, bare rust and a cold lamp.", cut: "fine", lamp: { color: "#7fe0c4", strength: 4, light: 22 }, steam: "#dfeae6", ground: "#8b9a88",
     use: { brass: "Copper green", copper: "Verdigris", iron: "Iron rusted", steel: "Iron rusting", paint: "Drowned paint", trim: "Oxide", wood: "Oak wet", stone: "Ashlar mossed", brick: "Brick mossed", plaster: "Plaster green", slate: "Slate", ivory: "Plaster", leather: "Leather", glass: "Glass", lamp: "Lamp", window: "Amber" } },
-  { id: "exposition", title: "Exposition", about: "Polished for the world's fair. White enamel, gold, crimson and curved arms.", cut: "curved", lamp: { color: "#ffe3b0", strength: 6 }, steam: "#ffffff", ground: "#f0e8dc",
+  { id: "exposition", title: "Exposition", about: "Polished for the world's fair. White enamel, gold, crimson and curved arms.", cut: "curved", lamp: { color: "#ffe3b0", strength: 6, light: 7 }, steam: "#ffffff", ground: "#f0e8dc",
     use: { brass: "Gold", copper: "Copper bright", iron: "Steel blued", steel: "Steel", paint: "Enamel white", trim: "Crimson", wood: "Mahogany", stone: "Marble", brick: "Brick white", plaster: "Plaster white", slate: "Verdigris", ivory: "Ivory", leather: "Leather", glass: "Glass", lamp: "Lamp", window: "Amber" } },
 ];
 /** Metres that one repeat of a finish covers. Bricks and planks are photographs of whole walls. */
