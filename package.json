@@ -1,0 +1,48 @@
+{
+  "name": "steampunk-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Running gear trains, steam engines, routed pipework, a walking machine and a tower clock, in four styles",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p . && bun test",
+    "all": "asset-kit all",
+    "serve": "asset-kit serve"
+  },
+  "dependencies": {
+    "@moritzbrantner/asset-kit-core": "git+https://github.com/moritzbrantner/asset-kit-core.git#964c9f35a85c96c7db60c466c90ee6831611bec0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2"
+  },
+  "exports": {
+    "./clock": "./src/clock.ts",
+    "./engine": "./src/engine.ts",
+    "./fittings": "./src/fittings.ts",
+    "./gauge": "./src/gauge.ts",
+    "./gears": "./src/gears.ts",
+    "./pipes": "./src/pipes.ts",
+    "./planetary": "./src/planetary.ts",
+    "./road": "./src/road.ts",
+    "./shop": "./src/shop.ts",
+    "./steam": "./src/steam.ts",
+    "./styles": "./src/styles.ts",
+    "./train": "./src/train.ts",
+    "./walker": "./src/walker.ts",
+    "./wall": "./src/wall.ts",
+    "./water": "./src/water.ts"
+  },
+  "files": [
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moritzbrantner/steampunk-kit.git"
+  }
+}
