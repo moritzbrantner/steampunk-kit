@@ -7,7 +7,6 @@ import { buildEngine } from "../src/engine.ts";
 import { buildPipes, plan } from "../src/pipes.ts";
 import type { Shop } from "../src/shop.ts";
 import { type Jet, steam } from "../src/steam.ts";
-import { restyle } from "../src/styles.ts";
 import { buildWalker } from "../src/walker.ts";
 import { canal } from "../src/water.ts";
 import { buildWall, growWall } from "../src/wall.ts";
@@ -20,8 +19,7 @@ async function quay(stage: Stage, shop: Shop) {
   still.name = "still";
   root.add(still);
   const put = async (key: string, x: number, y: number, z: number, turn = 0) => {
-    const { scene } = await stage.load(key);
-    restyle(scene, shop.finish);
+    const { scene } = await stage.load(`${shop.style.id}-${key}`);
     scene.position.set(x, y, z);
     scene.rotation.y = turn;
     still.add(scene);

@@ -26,10 +26,11 @@ Machines that really run. Every wheel is driven by another, every puff of steam 
 
 ## Use the pieces
 
-Download the archive of the [latest release](https://github.com/moritzbrantner/steampunk-kit/releases/latest). `kit.json` lists every piece with its levels of detail, cost, bounds, collision, clips, licence and origin. Files are glTF 2.0 in metres, Y up, without compression, and textures are shared by all pieces.
+Download the archive of the [latest release](https://github.com/moritzbrantner/steampunk-kit/releases/latest). `kit.json` lists every piece with its levels of detail, cost, bounds, collision, clips, licence and origin. Files are glTF 2.0 in metres, Y up. They need no extension, and textures are shared by all pieces.
 
 - **Machines** carry their clips (`run`, `walk`) and, in `data`, the steam jets with position, speed, period and phase.
 - **Gear walls** have no clip, because most walls would take hours to repeat. `data.wheels` gives each node's exact `turnsPerDriverTurn`. Turn node `w5` by `restRadians + ratio × driver angle`.
+- **Houses, façades and street furniture** come in every style, with the same finishes as the machines.
 - **Pipe fittings** have `sockets` with a place and a direction. They fit on a 0.12 m grid.
 
 ## Use the code
@@ -61,4 +62,4 @@ bunx asset-kit serve
 
 ## Credits
 
-Code and models are MIT. The houses, façades, street furniture and classic hardware come from the Brasswater library of [procgen-studio](https://github.com/moritzbrantner/procgen-studio), built with Blender's geometry nodes. Finishes are made from [ambientCG](https://ambientcg.com) photographs (CC0), listed in the `finishes` pieces. The leg linkage is Theo Jansen's. The page, export and checks come from [asset-kit-core](https://github.com/moritzbrantner/asset-kit-core).
+Code and models are MIT. The shapes of the houses, façades and street furniture come from the Brasswater library of [procgen-studio](https://github.com/moritzbrantner/procgen-studio), built with Blender's geometry nodes. Finishes are made from [ambientCG](https://ambientcg.com) photographs (CC0), listed in the `finishes` pieces. The leg linkage is Theo Jansen's. The page, export and checks come from [asset-kit-core](https://github.com/moritzbrantner/asset-kit-core).

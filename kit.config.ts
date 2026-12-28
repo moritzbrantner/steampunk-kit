@@ -1,5 +1,6 @@
 import { defineKit, type MadePiece } from "@moritzbrantner/asset-kit-core";
 import type * as THREE from "three";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { buildClock, movement, secondsPendulum } from "./src/clock.ts";
 import { buildEngine, engineData } from "./src/engine.ts";
 import { outerRadius, pitchRadius, PRESSURE, wheel } from "./src/gears.ts";
@@ -7,7 +8,8 @@ import { buildPipes, plan } from "./src/pipes.ts";
 import { buildPlanetary } from "./src/planetary.ts";
 import { Shop } from "./src/shop.ts";
 import { jetData } from "./src/steam.ts";
-import { dress, readFinishes, styles } from "./src/styles.ts";
+import { dress, readFinishes, restyle, styles } from "./src/styles.ts";
+import { town } from "./src/town.ts";
 import { show } from "./src/train.ts";
 import { buildWalker } from "./src/walker.ts";
 import { buildWall, growWall } from "./src/wall.ts";
@@ -21,8 +23,8 @@ const wheels = [12, 16, 20, 24, 32, 40, 56];
 export default defineKit({
   name: "steampunk-kit",
   title: "Steampunk",
-  sources: [{ name: "parts", url: "https://github.com/moritzbrantner/steampunk-kit/releases/download/parts-v1/steampunk-parts.tar", sha256: "d94186e49fc87929249ce2ea4e331afe79201686c7ffd705179f8d50460d6305", license: "MIT AND CC0-1.0", credit: "procgen-studio Brasswater library and ambientCG", publish: "*", family: { "finishes-": "Finishes", "part-": "Parts" } }],
-  budget: { triangles: 130_000, materials: 16, megabytes: 220 },
+  sources: [{ name: "parts", url: "https://github.com/moritzbrantner/steampunk-kit/releases/download/parts-v1/steampunk-parts.tar", sha256: "d94186e49fc87929249ce2ea4e331afe79201686c7ffd705179f8d50460d6305", license: "MIT AND CC0-1.0", credit: "procgen-studio Brasswater library and ambientCG", publish: styles.map((s) => `finishes-${s.id}`), family: "Finishes" }],
+  budget: { triangles: 130_000, materials: 16, megabytes: 300 },
   async *pieces(context) {
     const { measure } = await import("@moritzbrantner/asset-kit-core");
     for (const style of styles) {
@@ -66,6 +68,16 @@ export default defineKit({
         { id: "bleed", from: { cell: [6, 0, 2], way: 2 }, to: { cell: [17, 0, 0], way: 2 }, radius: 0.022 },
       ]));
       yield piece("pipework", "Pipework panel", "Pipes", { model: works.object, keep: works.wheels.map((w) => w.name), collision: { boxes: [{ min: [0, 0, 0], max: [2.88, 2.16, 0.36] }] }, reduce: [{ share: 0.3, distance: 15 }, { share: 0.08, distance: 45 }], data: { jets: jetData(works.jets) } });
+
+      for (const [key, title, family] of town) {
+        const { scene } = await context.load("parts", key), model = restyle(scene, shop.finish), { bounds, triangles } = measure(model);
+        // Boilers and lamps have few sides. Shade them round, and keep the edges of walls and frames.
+        model.traverse((o) => { const mesh = o as THREE.Mesh; if (mesh.isMesh) mesh.geometry = toCreasedNormals(mesh.geometry, 0.7); });
+        yield piece(key, title, family, {
+          model, collision: { boxes: [bounds] }, ...(triangles > 2000 ? { reduce: [{ share: 0.3, distance: 60 }] } : {}),
+          license: "MIT AND CC0-1.0", credit: "Moritz Brantner, Brasswater library of procgen-studio, with photographs from ambientCG",
+        });
+      }
     }
   },
 });

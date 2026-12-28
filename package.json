@@ -11,7 +11,7 @@
     "serve": "asset-kit serve"
   },
   "dependencies": {
-    "@moritzbrantner/asset-kit-core": "git+https://github.com/moritzbrantner/asset-kit-core.git#3edd0f41fd91e91096bf6cfcc5d23e1d3c41ac77",
+    "@moritzbrantner/asset-kit-core": "git+https://github.com/moritzbrantner/asset-kit-core.git#0d771f1b9fc0f39d2d09218d8b566baba3efcf62",
     "three": "0.188.0"
   },
   "devDependencies": {
