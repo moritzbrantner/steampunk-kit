@@ -160,7 +160,7 @@ const walker: ShowScene = {
 
 const clock: ShowScene = {
   id: "clock", title: "Tower clock", text: "Change the pendulum and the clock gains or loses, because the hands are geared to it: 60 : 1 to the minute hand and 12 : 1 to the hour.",
-  mood: "workshop", ground: "planks", duration: 60, start: 0.4, camera: { position: [1.35, 1.5, 3.6], target: [0, 0.98, 0], fov: 36 },
+  mood: "workshop", ground: "planks", duration: 60, start: 0.4, camera: { position: [1.6, 1.6, 4.4], target: [0, 1.08, 0], fov: 36 },
   controls: [
     styleChoice,
     { key: "hour", label: "Time", type: "range", min: 0, max: 12, step: 0.05, value: 10.15, unit: "h", live: true },

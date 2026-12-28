@@ -90,7 +90,8 @@ async function quay(stage: Stage, shop: Shop) {
   settle(still);
 
   const water = canal(80, 40);
-  water.object.position.set(0, -0.95, 25);
+  // High water: the lower the wall, the more of the quay stands in the mirror.
+  water.object.position.set(0, -0.38, 25);
   root.add(water.object);
   // The lamps throw real light. Four are enough to read as a lit quay.
   for (const at of [...lamps, V(2.2, 3.9, -2.6)]) {
@@ -122,7 +123,7 @@ async function quay(stage: Stage, shop: Shop) {
 
 export const quayScene: ShowScene = {
   id: "quay", title: "The quay at dusk", text: "Everything runs: the engine and its governor, the wheels in the hall, the clock and the walking engine. Change the style, and the whole quay is made of something else.",
-  mood: "dusk", ground: "none", duration: 90, start: 8, bloom: 0.22, camera: { position: [-3.6, 3.4, 20.5], target: [-1.7, 2.7, -2], fov: 40 },
+  mood: "dusk", ground: "none", duration: 90, start: 8, bloom: 0.22, camera: { position: [-3.6, 3.1, 20.5], target: [-1.7, 2.35, -2], fov: 43 },
   controls: [styleChoice],
   async build(stage, v) { return await quay(stage, await shopOf(stage, String(v.style))); },
 };
